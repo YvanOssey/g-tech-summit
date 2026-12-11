@@ -44,7 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="fr" className={`${archivo.variable} ${plexMono.variable}`} suppressHydrationWarning>
       <head>
-        {/* Same policy as the header, which Hostinger's CDN replaces (see csp.mjs). */}
+        {/* Same policy as the header, kept in the page as a backup (see csp.mjs). */}
         <meta httpEquiv="Content-Security-Policy" content={CSP_META} />
       </head>
       <body>
