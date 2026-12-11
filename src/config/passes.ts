@@ -44,7 +44,7 @@ export const PASSES: Record<PassId, Pass> = {
     name: "Pass Entrée",
     price: 0,
     per: "personne",
-    capacity: { total: 100, unit: "places" },
+    capacity: { total: 120, unit: "places" },
     access: "Accès sur place à G-TECH SUMMIT — 2 jours",
     summary: "Entrée gratuite sur inscription, une place par personne. Conférences, panels, formations express, ateliers, démonstrations et networking.",
   },
