@@ -6,6 +6,4 @@ import { CONFERENCES, PANELS } from "@/content/programme";
  */
 export const PROGRAMME_ANCHORS: readonly { id: string; label: string }[] = [
   ...[...CONFERENCES, ...PANELS].map((t) => ({ id: t.id, label: t.title ? `${t.kind} — ${t.title}` : t.kind })),
-  { id: "formations", label: "Formations express" },
-  { id: "ateliers", label: "Ateliers pratiques" },
 ];

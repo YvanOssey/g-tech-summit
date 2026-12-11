@@ -15,10 +15,10 @@ interface TicketSpecimenProps {
 export function TicketSpecimen({ passes }: TicketSpecimenProps) {
   const rights: { label: string; detail: string }[] = [];
   if (passes.includes("online")) {
-    rights.push({ label: PASSES.online.name, detail: `À distance · ${EVENT.days[0].short} · ${EVENT.days[1].short}` });
+    rights.push({ label: PASSES.online.name, detail: `À distance · ${EVENT.days.map((d) => d.short).join(" · ")}` });
   }
   if (passes.includes("event")) {
-    rights.push({ label: PASSES.event.name, detail: `${EVENT.days[0].short} · ${EVENT.days[1].short}` });
+    rights.push({ label: PASSES.event.name, detail: EVENT.days.map((d) => d.short).join(" · ") });
   }
   if (passes.includes("hackathon")) {
     rights.push({ label: PASSES.hackathon.name, detail: "Participation au hackathon" });

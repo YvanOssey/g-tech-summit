@@ -36,19 +36,19 @@ import {
 const PROFILES = [
   {
     who: "Vous découvrez la tech",
-    what: "Bases du développement web, découverte de ChatGPT, Claude et des outils IA, ateliers de découverte.",
+    what: "Une conférence sur l’IA et l’avenir du travail, des démonstrations technologiques et un quiz tech pour découvrir sans prérequis.",
   },
   {
     who: "Étudiants",
-    what: "Des formations avec attestation, et des rencontres avec des professionnels, des startups et des recruteurs.",
+    what: "Des conférences et des panels, et des rencontres avec des professionnels, des startups et des recruteurs.",
   },
   {
     who: "Développeurs",
-    what: "Ateliers Git & GitHub, API REST avec Node.js, data visualisation avec Python.",
+    what: "Démonstrations technologiques, panel cybersécurité et données, et le Showcase Tech des projets innovants.",
   },
   {
     who: "Designers",
-    what: "Atelier UI/UX et formation personal branding & portfolio.",
+    what: "Le Showcase Tech des solutions numériques et des startups, et un réseau de professionnels à rencontrer.",
   },
   {
     who: "Entrepreneurs & startups",
@@ -72,34 +72,24 @@ const FORMATS = [
     href: "/programme#panels",
   },
   {
-    name: "Formations express",
-    text: "Trois heures de pratique et une attestation de participation : web, IA, design, personal branding.",
-    href: "/programme#formations",
-  },
-  {
-    name: "Ateliers pratiques",
-    text: "Des sessions courtes et concrètes : outils IA, Git, UI/UX, API REST, data, cybersécurité.",
-    href: "/programme#ateliers",
-  },
-  {
     name: "Stands & démos live",
     text: "Un espace d’exposition, des démonstrations live, un quiz tech et le Showcase Tech des projets et startups.",
     href: "/programme",
   },
   {
     name: "Networking",
-    text: "Étudiants, professionnels, startups et recruteurs. Un cocktail clôt chacune des deux journées.",
+    text: "Étudiants, professionnels, startups et recruteurs. Un cocktail de clôture termine la journée.",
     href: "/programme",
   },
 ] as const;
 
 /** Only counts that can be checked on this site. */
 const FIGURES = [
-  { value: 2, label: "Jours", detail: "18 & 19 décembre" },
+  { value: 1, label: "Journée", detail: "Samedi 19 décembre" },
   {
     value: FORMATS.length,
     label: "Formats",
-    detail: "Conférences, panels, formations…",
+    detail: "Conférences, panels, démos…",
   },
   { value: PANELS.length, label: "Panels", detail: "Inclusion, cybersécurité, écosystème" },
   { value: EXPECTED_PARTICIPANTS, label: "Participants attendus", detail: "Entrée gratuite, sur inscription" },
@@ -164,9 +154,9 @@ export default async function HomePage() {
               <RevealText
                 inView
                 id="evenement"
-                label="Deux jours pour apprendre, échanger et construire."
+                label="Une journée pour apprendre, échanger et construire."
                 lines={[
-                  "Deux jours pour",
+                  "Une journée pour",
                   "apprendre, échanger",
                   <span key="c">
                     et <Accent>construire</Accent>.
@@ -324,7 +314,7 @@ export default async function HomePage() {
         </SpotlightGroup>
       </Section>
 
-      {/* ── Two days — grey sheet ────────────────────────────────────── */}
+      {/* ── The day — grey sheet ────────────────────────────────────── */}
       <Section
         tone="stone"
         aria-labelledby="deux-jours"
@@ -333,15 +323,15 @@ export default async function HomePage() {
         <div className="shell">
           <div className="flex flex-wrap items-end justify-between gap-8">
             <div>
-              <SectionLabel>Deux jours</SectionLabel>
+              <SectionLabel>Une journée</SectionLabel>
               <RevealText
                 inView
                 id="deux-jours"
-                label="Vendredi 18 et samedi 19 décembre."
+                label="Samedi 19 décembre."
                 lines={[
-                  "Vendredi 18 &",
+                  "Samedi",
                   <span key="s">
-                    samedi <Accent>19 décembre</Accent>
+                    <Accent>19 décembre</Accent>
                   </span>,
                 ]}
                 className="type-headline text-title mt-8"
@@ -351,7 +341,7 @@ export default async function HomePage() {
               Voir le programme complet
             </ButtonLink>
           </div>
-          <RevealGroup className="mt-16 grid gap-4 md:grid-cols-2">
+          <RevealGroup className="mt-16 grid gap-4">
             {days.map((d) => (
               <RevealItem
                 key={d.id}
@@ -359,7 +349,7 @@ export default async function HomePage() {
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <span className="type-label">Jour {d.index}</span>
+                    <span className="type-label">De 08:00 à 17:30</span>
                     <h3 className="type-headline mt-2 text-heading">
                       {d.label}
                     </h3>
@@ -405,7 +395,7 @@ export default async function HomePage() {
               />
             </div>
             <p className="col-span-4 self-end text-muted md:col-span-6 lg:col-span-4 lg:col-start-9">
-              Entrée gratuite pour les deux jours, sur inscription :{" "}
+              Entrée gratuite pour toute la journée, sur inscription :{" "}
               {EXPECTED_PARTICIPANTS} participants attendus. Billet nominatif envoyé
               par e-mail, avec un QR code scanné à l’entrée.
             </p>
@@ -530,7 +520,7 @@ export default async function HomePage() {
               icon: "clock",
               k: "Accueil",
               v: "Dès 08:00",
-              note: "Vendredi 18 et samedi 19 décembre",
+              note: "Samedi 19 décembre",
             },
             {
               icon: "ticket",
@@ -610,10 +600,10 @@ export default async function HomePage() {
               <div className="col-span-4 md:col-span-8 lg:col-span-7">
                 <SectionLabel>{`Rendez-vous à ${EVENT.city}`}</SectionLabel>
                 <h2 id="cloture" className="type-condensed mt-8 text-poster">
-                  18—19 <span className="text-signal">déc.</span>
+                  19 <span className="text-signal">déc.</span>
                 </h2>
                 <p className="mt-6 max-w-md text-lead text-muted">
-                  Vendredi 18 décembre, ouverture des portes à 08:00.{" "}
+                  Samedi 19 décembre, ouverture des portes à 08:00.{" "}
                   {EVENT.organiser.tagline}
                 </p>
               </div>

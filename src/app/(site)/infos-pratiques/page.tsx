@@ -24,17 +24,17 @@ const JOURNEY = [
   {
     icon: TicketIcon,
     k: "Votre billet",
-    v: "Présentez le QR code de votre billet, sur téléphone ou imprimé, à l’accueil. Il est nominatif et validé une fois par jour et par accès.",
+    v: "Présentez le QR code de votre billet, sur téléphone ou imprimé, à l’accueil. Il est nominatif et validé une seule fois.",
   },
   {
     icon: Clock,
     k: "Accueil dès 08:00",
-    v: "Les deux jours. Le samedi 19, inscription sur place aux formations express",
+    v: "Samedi 19 décembre. Cérémonie d’ouverture à 08:45, fin de la journée à 17:30.",
   },
   {
     icon: ArrowRight,
     k: "Showcase Tech",
-    v: "Samedi 19 décembre à 15:00 : présentation de projets innovants, de solutions numériques et de startups.",
+    v: "Samedi 19 décembre à 14:15 : présentation de projets innovants, de solutions numériques et de startups.",
   },
 ] as const;
 

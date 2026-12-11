@@ -36,7 +36,7 @@ export const PASSES: Record<PassId, Pass> = {
     price: 2_000,
     per: "personne",
     capacity: { total: 100, unit: "places" },
-    access: "Suivre G-TECH SUMMIT à distance — 2 jours",
+    access: "Suivre G-TECH SUMMIT à distance — samedi 19 décembre",
     summary: "Lien de connexion envoyé par e-mail.",
   },
   free: {
@@ -45,8 +45,8 @@ export const PASSES: Record<PassId, Pass> = {
     price: 0,
     per: "personne",
     capacity: { total: 120, unit: "places" },
-    access: "Accès sur place à G-TECH SUMMIT — 2 jours",
-    summary: "Entrée gratuite sur inscription, une place par personne. Conférences, panels, formations express, ateliers, démonstrations et networking.",
+    access: "Accès sur place à G-TECH SUMMIT — samedi 19 décembre",
+    summary: "Entrée gratuite sur inscription, une place par personne. Conférences, panels, démonstrations, quiz tech, Showcase Tech et networking.",
   },
   event: {
     id: "event",
@@ -54,8 +54,8 @@ export const PASSES: Record<PassId, Pass> = {
     price: 2_500,
     per: "personne",
     capacity: { total: 40, unit: "places" },
-    access: "Accès sur place à G-TECH SUMMIT — 2 jours",
-    summary: "Conférences, panels, formations express, ateliers, démonstrations, stands et networking.",
+    access: "Accès sur place à G-TECH SUMMIT — samedi 19 décembre",
+    summary: "Conférences, panels, démonstrations, stands et networking.",
   },
   hackathon: {
     id: "hackathon",

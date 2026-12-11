@@ -99,9 +99,7 @@ export default async function DesignSystemPage() {
 
         <div className="grid-12 mt-10 gap-y-6 border-t border-ink pt-5 md:mt-14">
           <p className="type-meta col-span-4 md:col-span-3">
-            {EVENT.days[0].label.replace(" 2026", "")}
-            <br />
-            {EVENT.days[1].label}
+            {EVENT.days.map((d) => d.label).join(" · ")}
             <br />
             {EVENT.city}, {EVENT.country}
           </p>

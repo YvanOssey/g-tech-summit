@@ -1,19 +1,21 @@
 /**
- * Programme — source: TDR G-Tech Summit 2026 (v2.0), validated by the organisers
- * for the 18–19 December 2026 dates.
+ * Programme — source: TDR G-Tech Summit 2026 (v2.0), validated by the organisers.
  *
  * Editorial rules applied to the source:
  * - typos fixed, wording kept;
- * - "formations certifiantes" → "attestation de participation" (the TDR's own exact term);
  * - durations are only stated when the source gives them unambiguously;
  * - speakers are "à confirmer" in the source → rendered as pending;
- * - Panel 2: title confirmed by the organisers — "Cybersécurité & Données :
- *   enjeux et bonnes pratiques" (description, format and speakers still to come).
  * - Session numbering is written without "#" (Conférence 1, Panel 2…).
- * - 2026-10-27: official programme from the organisers (below), theme
+ * - 2026-10-27: official programme from the organisers, theme
  *   "Technologie • Innovation • Intelligence artificielle"; no hackathon this
- *   edition. New sessions without a description yet: Panel 3, Conférence-débat,
- *   Showcase Tech.
+ *   edition.
+ * - 2026-12-11: official programme v2 from the organisers — ONE day only,
+ *   Saturday 19 December 2026, 08:00–17:30. No formations express nor
+ *   ateliers this edition. Panel 3, Conférence-débat and Showcase Tech still
+ *   have no description.
+ *
+ * The public site reads the slots from the database (admin → Programme); the
+ * DAYS below are the fallback and must match supabase/migrations/0010.
  */
 
 export type SessionType =
@@ -59,8 +61,8 @@ export interface Slot {
 }
 
 export interface Day {
-  id: "jour-1" | "jour-2";
-  index: 1 | 2;
+  id: "jour-1";
+  index: 1;
   date: string;
   label: string;
   theme: string;
@@ -71,36 +73,26 @@ export const DAYS: readonly Day[] = [
   {
     id: "jour-1",
     index: 1,
-    date: "2026-12-18",
-    label: "Vendredi 18 décembre",
-    theme: "Ouverture & conférences",
-    slots: [
-      { start: "08:00", type: "accueil", title: "Accueil & enregistrement", zone: "" },
-      { start: "09:00", type: "ouverture", title: "Cérémonie d’ouverture officielle", zone: "" },
-      { start: "09:45", type: "conference", title: "Conférence 1", subtitle: "Intelligence artificielle & avenir du travail", zone: "", ref: "conference-1" },
-      { start: "11:00", type: "conference", title: "Conférence 2", subtitle: "Entrepreneuriat tech en Afrique", zone: "", ref: "conference-2" },
-      { start: "12:30", type: "pause", title: "Pause déjeuner & networking libre", zone: "" },
-      { start: "14:00", type: "quiz", title: "Démonstrations live & Quiz Tech", zone: "" },
-      { start: "15:10", type: "panel", title: "Panel 1", subtitle: "Diversité & inclusion dans la tech", zone: "", ref: "panel-1" },
-      { start: "16:00", type: "panel", title: "Panel 2", subtitle: "Cybersécurité & données — enjeux et bonnes pratiques", zone: "", ref: "panel-2" },
-      { start: "17:30", type: "networking", title: "Clôture du Jour 1 & cocktail networking", zone: "" },
-    ],
-  },
-  {
-    id: "jour-2",
-    index: 2,
     date: "2026-12-19",
     label: "Samedi 19 décembre",
-    theme: "Formations, innovation & perspectives",
+    theme: "Conférences, panels & showcase tech",
     slots: [
-      { start: "08:00", type: "accueil", title: "Accueil & récapitulatif de la première journée", zone: "" },
-      { start: "09:15", type: "formation", title: "Formations express & ateliers pratiques", zone: "", ref: "formations" },
-      { start: "12:45", type: "pause", title: "Pause déjeuner & visite des stands", zone: "" },
-      { start: "14:00", type: "conference", title: "Conférence 3", subtitle: "Innovation numérique en Côte d’Ivoire — bilan & perspectives", zone: "", ref: "conference-3" },
-      { start: "15:00", type: "pitch", title: "Showcase Tech", subtitle: "Présentation de projets innovants, solutions numériques et startups", zone: "" },
-      { start: "16:00", type: "panel", title: "Panel 3", subtitle: "L’avenir de l’écosystème technologique africain", zone: "", ref: "panel-3" },
-      { start: "17:00", type: "conference", title: "Conférence-débat", subtitle: "Souveraineté numérique africaine — défis et opportunités", zone: "", ref: "conference-debat" },
-      { start: "17:30", type: "networking", title: "After-party & cocktail de clôture", zone: "" },
+      { start: "08:00", end: "08:45", type: "accueil", title: "Accueil et enregistrement des participants", zone: "" },
+      { start: "08:45", end: "09:15", type: "ouverture", title: "Cérémonie officielle d’ouverture", zone: "" },
+      { start: "09:15", end: "09:55", type: "conference", title: "Conférence 1", subtitle: "Intelligence artificielle et avenir du travail", zone: "", ref: "conference-1" },
+      { start: "09:55", end: "10:35", type: "conference", title: "Conférence 2", subtitle: "Entrepreneuriat technologique en Afrique", zone: "", ref: "conference-2" },
+      { start: "10:35", end: "10:50", type: "pause", title: "Pause-café et networking", zone: "" },
+      { start: "10:50", end: "11:35", type: "quiz", title: "Démonstrations technologiques et échanges avec les participants", zone: "" },
+      { start: "11:35", end: "12:20", type: "conference", title: "Conférence 3", subtitle: "Innovation numérique en Côte d’Ivoire — bilan et perspectives", zone: "", ref: "conference-3" },
+      { start: "12:20", end: "13:15", type: "pause", title: "Pause et visite des stands", zone: "" },
+      { start: "13:15", end: "13:35", type: "quiz", title: "Quiz Tech et animations interactives", zone: "" },
+      { start: "13:35", end: "14:15", type: "panel", title: "Panel 1", subtitle: "Diversité et inclusion dans la tech", zone: "", ref: "panel-1" },
+      { start: "14:15", end: "15:00", type: "pitch", title: "Showcase Tech", subtitle: "Présentation de projets innovants, solutions numériques et startups", zone: "" },
+      { start: "15:00", end: "15:45", type: "panel", title: "Panel 2", subtitle: "Cybersécurité et données — enjeux et bonnes pratiques", zone: "", ref: "panel-2" },
+      { start: "15:45", end: "16:20", type: "panel", title: "Panel 3", subtitle: "L’avenir de l’écosystème technologique africain", zone: "", ref: "panel-3" },
+      { start: "16:20", end: "17:00", type: "conference", title: "Conférence-débat", subtitle: "Souveraineté numérique africaine — défis et opportunités", zone: "", ref: "conference-debat" },
+      { start: "17:00", end: "17:15", type: "cloture", title: "Cérémonie officielle de clôture et remerciements", zone: "" },
+      { start: "17:15", end: "17:30", type: "networking", title: "Cocktail de clôture et networking", zone: "" },
     ],
   },
 ];
@@ -128,8 +120,8 @@ export const CONFERENCES: readonly Talk[] = [
       "Découvrir des outils IA accessibles et utilisables immédiatement",
       "Monter en compétences face à l’IA",
     ],
-    format: "60 min — 45 min de présentation + 15 min de questions",
-    when: "Vendredi 18 · 09:45",
+    format: "40 min",
+    when: "Samedi 19 · 09:15",
   },
   {
     id: "conference-2",
@@ -143,8 +135,8 @@ export const CONFERENCES: readonly Talk[] = [
       "Mettre en lumière des réussites de l’écosystème ivoirien",
       "Identifier les ressources et réseaux disponibles",
     ],
-    format: "60 min — 45 min de présentation + 15 min de questions",
-    when: "Vendredi 18 · 11:00",
+    format: "40 min",
+    when: "Samedi 19 · 09:55",
   },
   {
     id: "conference-3",
@@ -158,15 +150,16 @@ export const CONFERENCES: readonly Talk[] = [
       "Comprendre les politiques publiques et leur impact",
       "S’engager dans la transformation numérique nationale",
     ],
-    format: "60 min — 45 min de présentation + 15 min de questions",
-    when: "Samedi 19 · 14:00",
+    format: "45 min",
+    when: "Samedi 19 · 11:35",
   },
   {
     id: "conference-debat",
     kind: "Conférence-débat",
     title: "Souveraineté numérique africaine : défis et opportunités",
     description: null,
-    when: "Samedi 19 · 17:00",
+    format: "40 min",
+    when: "Samedi 19 · 16:20",
   },
 ];
 
@@ -177,95 +170,23 @@ export const PANELS: readonly Talk[] = [
     title: "Diversité & inclusion dans la tech : où en est-on en Afrique ?",
     description:
       "La représentation des femmes et des jeunes issus de milieux défavorisés dans la tech africaine, des initiatives inspirantes et des pistes concrètes pour un écosystème plus inclusif et équitable.",
-    format: "Présentation courte, débat modéré, questions du public",
-    when: "Vendredi 18 · 15:10",
+    format: "40 min — présentation courte, débat modéré, questions du public",
+    when: "Samedi 19 · 13:35",
   },
   {
     id: "panel-2",
     kind: "Panel 2",
     title: "Cybersécurité & Données : enjeux et bonnes pratiques",
     description: null,
-    when: "Vendredi 18 · 16:00",
+    format: "45 min",
+    when: "Samedi 19 · 15:00",
   },
   {
     id: "panel-3",
     kind: "Panel 3",
     title: "L’avenir de l’écosystème technologique africain",
     description: null,
-    when: "Samedi 19 · 16:00",
-  },
-];
-
-export interface Formation {
-  id: string;
-  code: string;
-  title: string;
-  /** Optional: only shown when given. */
-  tagline?: string;
-  description?: string;
-  goals: readonly string[];
-}
-
-export const FORMATIONS_INFO = {
-  when: "Samedi 19 · dès 09:15",
-  intro:
-    "Cinq modules intensifs de trois heures, en parallèle. Accessibles aux débutants comme aux initiés, chacun donne lieu à une attestation de participation. Inscription sur place, places limitées.",
-} as const;
-
-export const FORMATIONS: readonly Formation[] = [
-  {
-    id: "form-1",
-    code: "Form 1",
-    title: "Développement logiciel & création d’API REST",
-    goals: [
-      "Bases du développement web et JavaScript",
-      "Création d’une API REST avec Node.js",
-      "Tests des routes avec Postman",
-      "Git & GitHub : gestion de code et collaboration",
-    ],
-  },
-  {
-    id: "form-2",
-    code: "Form 2",
-    title: "Intelligence artificielle & Data Science",
-    goals: [
-      "Découverte de ChatGPT, Claude et des outils IA",
-      "Techniques de prompting et cas d’usage professionnels",
-      "Analyse et nettoyage de données avec Pandas",
-      "Visualisation des données avec Matplotlib",
-    ],
-  },
-  {
-    id: "form-3",
-    code: "Form 3",
-    title: "Cybersécurité, Cloud Computing & DevOps",
-    goals: [
-      "Détection du phishing et analyse des menaces",
-      "Protection des comptes, des systèmes et des données",
-      "Fondamentaux du cloud et découverte de Docker",
-      "Déploiement sécurisé et bonnes pratiques DevOps",
-    ],
-  },
-  {
-    id: "form-4",
-    code: "Form 4",
-    title: "IoT & Systèmes intelligents connectés",
-    goals: [
-      "Découverte d’Arduino et ESP32",
-      "Connexion et exploitation de capteurs",
-      "Transmission de données via MQTT ou HTTP",
-      "Réalisation d’un prototype d’objet connecté",
-    ],
-  },
-  {
-    id: "form-5",
-    code: "Form 5",
-    title: "Personal Branding & Community Management",
-    goals: [
-      "Optimisation du profil LinkedIn et du portfolio",
-      "Construction d’une identité professionnelle numérique",
-      "Stratégie de contenu avec l’IA",
-      "Développement de la visibilité et mesure de l’engagement",
-    ],
+    format: "35 min",
+    when: "Samedi 19 · 15:45",
   },
 ];

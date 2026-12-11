@@ -30,7 +30,7 @@ export default async function ProgrammeAdminPage({ searchParams }: { searchParam
     <>
       <PageHeader
         title="Programme"
-        description="Les créneaux des deux jours, dans l’ordre des horaires : pour déplacer un créneau, changez son heure."
+        description="Les créneaux de la journée, dans l’ordre des horaires : pour déplacer un créneau, changez son heure."
       />
       {params.ok && OK[params.ok] && <Notice>{OK[params.ok]}</Notice>}
       {params.erreur && ERR[params.erreur] && <Notice tone="error">{ERR[params.erreur]}</Notice>}

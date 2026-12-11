@@ -26,6 +26,6 @@ export function eventDay(now = new Date()): 1 | 2 | null {
 /** ?jour=1|2 if given, else today's event day. */
 export function pickDay(value: unknown, now = new Date()): 1 | 2 | null {
   if (value === "1") return 1;
-  if (value === "2") return 2;
+  if (value === "2" && EVENT.days.length > 1) return 2;
   return eventDay(now);
 }

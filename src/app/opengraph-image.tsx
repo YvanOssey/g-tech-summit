@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { EVENT } from "@/config/event";
 
-export const alt = `${EVENT.name} ${EVENT.year} — 18 & 19 décembre, ${EVENT.city}`;
+export const alt = `${EVENT.name} ${EVENT.year} — 19 décembre, ${EVENT.city}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

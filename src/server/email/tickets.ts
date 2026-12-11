@@ -11,7 +11,7 @@ function esc(value: string): string {
   return value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }
 
-const DATES = "18 et 19 décembre 2026";
+const DATES = "samedi 19 décembre 2026";
 
 function layout(title: string, body: string): string {
   return `<!doctype html><html lang="fr"><body style="margin:0;background:#f6f4ef;font-family:Arial,Helvetica,sans-serif;color:#171717">

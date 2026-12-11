@@ -10,13 +10,12 @@ export const EVENT = {
   /** Theme of this edition (official programme, 2026-10-27). */
   theme: "Technologie • Innovation • Intelligence artificielle",
   /** What the event is, in one factual sentence. No hackathon this edition (next one). */
-  summary: "Conférences, panels, formations, ateliers et démonstrations autour de la technologie, de l’innovation et de l’intelligence artificielle, organisés par Ghostech.",
-  /** Doors open on day 1 (programme: accueil 08:00), Abidjan time = UTC+0. */
-  doorsOpen: { iso: "2026-12-18T08:00:00Z", label: "le 18 déc. à 08:00" },
+  summary: "Conférences, panels, démonstrations et showcase tech autour de la technologie, de l’innovation et de l’intelligence artificielle, organisés par Ghostech.",
+  /** Doors open (programme: accueil 08:00), Abidjan time = UTC+0. One day only since 2026-12-11. */
+  doorsOpen: { iso: "2026-12-19T08:00:00Z", label: "le 19 déc. à 08:00" },
   city: "Abidjan",
   country: "Côte d’Ivoire",
   days: [
-    { iso: "2026-12-18", label: "Vendredi 18 décembre 2026", short: "Ven. 18.12" },
     { iso: "2026-12-19", label: "Samedi 19 décembre 2026", short: "Sam. 19.12" },
   ],
   organiser: {

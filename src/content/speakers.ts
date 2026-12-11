@@ -1,4 +1,4 @@
-import { CONFERENCES, FORMATIONS, PANELS } from "./programme";
+import { CONFERENCES, PANELS } from "./programme";
 
 /**
  * Sessions a speaker can be attached to, in the order of /programme. Their
@@ -6,7 +6,7 @@ import { CONFERENCES, FORMATIONS, PANELS } from "./programme";
  */
 export interface SpeakerSession {
   ref: string;
-  /** "Panel 1", "Formation 2"… */
+  /** "Panel 1", "Conférence 2"… */
   kind: string;
   title: string | null;
 }
@@ -14,7 +14,6 @@ export interface SpeakerSession {
 export const SPEAKER_SESSIONS: readonly SpeakerSession[] = [
   ...CONFERENCES.map((t) => ({ ref: t.id, kind: t.kind, title: t.title })),
   ...PANELS.map((t) => ({ ref: t.id, kind: t.kind, title: t.title })),
-  ...FORMATIONS.map((f, i) => ({ ref: f.id, kind: `Formation ${i + 1}`, title: f.title })),
 ];
 
 export const SPEAKER_SESSION_REFS = SPEAKER_SESSIONS.map((s) => s.ref) as [string, ...string[]];

@@ -1,18 +1,10 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
-import {
-  CONFERENCES,
-  FORMATIONS,
-  FORMATIONS_INFO,
-  PANELS,
-  type Talk,
-} from "@/content/programme";
+import { CONFERENCES, PANELS, type Talk } from "@/content/programme";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { PageIntro } from "@/components/layout/PageIntro";
-import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { RevealText } from "@/components/motion/RevealText";
-import { SpotlightGroup } from "@/components/motion/Spotlight";
-import { DayTabs } from "@/components/programme/DayTabs";
+import { DaySchedule } from "@/components/programme/DaySchedule";
 import { SpeakerGrid, SpeakerMarquee, speakerNames } from "@/components/programme/SpeakerGrid";
 import { Accent } from "@/components/ui/Accent";
 import { ButtonLink } from "@/components/ui/Button";
@@ -26,7 +18,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 export const metadata: Metadata = {
   title: "Programme",
   description:
-    "Le programme des 18 et 19 décembre 2026 : conférences, panels, formations express, ateliers et Showcase Tech.",
+    "Le programme du samedi 19 décembre 2026 : conférences, panels, démonstrations, quiz tech et Showcase Tech.",
 };
 
 /** Talks stack on top of each other while scrolling (sticky, offset per card). */
@@ -100,10 +92,10 @@ export default async function ProgrammePage() {
   return (
     <>
       <PageIntro
-        label="Programme · 18 & 19 décembre 2026"
-        title="Deux jours, heure par heure"
-        lines={["Deux jours,", <span key="h"><Accent>heure</Accent> par heure</span>]}
-        lead="Technologie, innovation et intelligence artificielle : deux jours de conférences, de panels, de formations express et d’ateliers."
+        label="Programme · samedi 19 décembre 2026"
+        title="Une journée, heure par heure"
+        lines={["Une journée,", <span key="h"><Accent>heure</Accent> par heure</span>]}
+        lead="Technologie, innovation et intelligence artificielle : une journée de conférences, de panels, de démonstrations et de networking, de 08:00 à 17:30."
         actions={
           <>
             <ButtonLink href="#deroule" arrow>
@@ -121,13 +113,15 @@ export default async function ProgrammePage() {
         <div className="shell">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <SectionLabel>Jour par jour</SectionLabel>
+              <SectionLabel>Samedi 19 décembre</SectionLabel>
               <RevealText inView id="titre-jours" lines={["Le déroulé"]} className="type-headline text-title mt-8" />
             </div>
-            <p className="max-w-sm text-muted">Choisissez un jour : chaque créneau mène à sa description détaillée.</p>
+            <p className="max-w-sm text-muted">Conférences et panels mènent à leur description détaillée.</p>
           </div>
           <div className="mt-12">
-            <DayTabs days={days} />
+            {days.map((d) => (
+              <DaySchedule key={d.id} slots={d.slots} />
+            ))}
           </div>
         </div>
       </Section>
@@ -159,70 +153,11 @@ export default async function ProgrammePage() {
         </div>
       </Section>
 
-      {/* ── Formations: certificates ─────────────────────────────────── */}
-      <Section tone="paper" id="formations" aria-labelledby="titre-formations" className="sheet section-standard">
-        <div className="shell">
-          <SectionLabel index="02">{FORMATIONS_INFO.when}</SectionLabel>
-          <div className="grid-12 mt-8 gap-y-6">
-            <RevealText
-              inView
-              id="titre-formations"
-              label="Formations express"
-              lines={["Formations", <Accent key="e">express</Accent>]}
-              className="type-headline text-title col-span-4 md:col-span-8 lg:col-span-6"
-            />
-            <p className="col-span-4 self-end text-muted md:col-span-6 lg:col-span-5 lg:col-start-8">{FORMATIONS_INFO.intro}</p>
-          </div>
-
-          <SpotlightGroup>
-            <RevealGroup className="mt-14 grid gap-4 md:grid-cols-2">
-              {FORMATIONS.map((f, i) => (
-                <RevealItem
-                  as="article"
-                  effect="flip"
-                  key={f.id}
-                  className="panel card-interactive spotlight relative flex flex-col overflow-hidden border-dashed p-6 sm:p-8"
-                >
-                  {/* Rotating "attestation" stamp */}
-                  <svg viewBox="0 0 120 120" aria-hidden="true" className="spin-slow absolute -top-6 -right-6 size-32 text-accent opacity-80">
-                    <defs>
-                      <path id={`stamp-${f.id}`} d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
-                    </defs>
-                    <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" strokeWidth="1" />
-                    <text className="font-mono uppercase" fill="currentColor" style={{ fontSize: 9, letterSpacing: "0.2em" }}>
-                      <textPath href={`#stamp-${f.id}`} textLength="272" lengthAdjust="spacing">
-                        Attestation de participation ·
-                      </textPath>
-                    </text>
-                  </svg>
-
-                  <div className="flex items-baseline gap-4 pr-24">
-                    <span className="type-condensed text-display leading-none text-accent">{String(i + 1).padStart(2, "0")}</span>
-                  </div>
-                  <h3 className="type-headline mt-6 text-heading">{f.title}</h3>
-                  {f.tagline && <p className="mt-2 font-semibold">{f.tagline}</p>}
-                  {f.description && <p className="mt-4 text-muted">{f.description}</p>}
-                  <ul className="mt-6 space-y-2 text-small">
-                    {f.goals.map((g) => (
-                      <li key={g} className="flex gap-3">
-                        <SignalSquare className="mt-1.5" />
-                        {g}
-                      </li>
-                    ))}
-                  </ul>
-                  
-                </RevealItem>
-              ))}
-            </RevealGroup>
-          </SpotlightGroup>
-        </div>
-      </Section>
-
       {/* ── Speakers, with their photo (entered in the admin) ────────── */}
       {show && speakers.length > 0 && (
         <Section tone="stone" id="intervenants" aria-labelledby="titre-intervenants" className="sheet section-standard">
           <div className="shell">
-            <SectionLabel index="03">Intervenants</SectionLabel>
+            <SectionLabel index="02">Intervenants</SectionLabel>
             <RevealText
               inView
               id="titre-intervenants"
@@ -236,7 +171,7 @@ export default async function ProgrammePage() {
         </Section>
       )}
 
-      <CtaBand title="Un seul pass pour les deux jours" />
+      <CtaBand title="Un seul pass pour toute la journée" />
     </>
   );
 }

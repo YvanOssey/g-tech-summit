@@ -13,7 +13,7 @@ import { isCheckoutReady } from "@/server/payments/readiness";
 export const metadata: Metadata = {
   title: "Billetterie",
   description:
-    "Entrée gratuite sur inscription pour les deux jours. Billet nominatif avec QR code envoyé par e-mail.",
+    "Entrée gratuite sur inscription pour le samedi 19 décembre. Billet nominatif avec QR code envoyé par e-mail.",
 };
 
 const STEPS = [
