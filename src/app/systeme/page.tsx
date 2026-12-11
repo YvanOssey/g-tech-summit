@@ -52,14 +52,14 @@ const CONTRASTS = [
 ];
 
 const TYPE_SCALE = [
-  { name: "Poster", spec: "Archivo condensé 800 · 64 → 208 px · chiffres uniquement", className: "type-condensed text-poster", sample: "18—19" },
+  { name: "Poster", spec: "Archivo condensé 800 · 64 → 208 px · chiffres uniquement", className: "type-condensed text-poster", sample: "19.12" },
   { name: "Display", spec: "Archivo 700 · 44 → 96 px · titres de page", className: "type-headline text-display", sample: "G-TECH SUMMIT 2026" },
   { name: "Title", spec: "Archivo 700 · 32 → 64 px · titres de section", className: "type-headline text-title", sample: "Le programme" },
   { name: "Heading", spec: "Archivo 700 · 24 → 32 px · titres de bloc", className: "type-headline text-heading", sample: "Formations express" },
   { name: "Lead", spec: "Archivo 400 · 20 → 24 px", className: "text-lead", sample: "Conférences, panels, formations, ateliers et un hackathon, organisés par Ghostech." },
   { name: "Body", spec: "Archivo 400 · 17 px / 1,6", className: "text-body max-w-[62ch]", sample: "Accessibles aux débutants comme aux initiés, les formations express durent trois heures et donnent lieu à une attestation de participation." },
   { name: "Small", spec: "Archivo 400 · 14 px", className: "text-small", sample: "Par personne. Participation en équipe, une thématique par équipe." },
-  { name: "Caption", spec: "IBM Plex Mono 400 · 12 px · codes et références", className: "type-meta", sample: "Ven. 18.12 · 09:45 · Conférence 1" },
+  { name: "Caption", spec: "IBM Plex Mono 400 · 12 px · codes et références", className: "type-meta", sample: "Sam. 19.12 · 09:15 · Conférence 1" },
 ];
 
 const MOTION_YES = [

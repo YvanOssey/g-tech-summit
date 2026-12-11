@@ -171,7 +171,7 @@ export function HomeHero({ venue, showUpcoming = false }: HomeHeroProps) {
 
           <div className="rise-in mt-7 max-w-xl border-l-2 border-signal pl-5" style={at(1.5)}>
             <p className="type-headline text-heading">
-              <span className="text-signal">18</span>—<span className="text-signal">19</span> décembre 2026
+              Samedi <span className="text-signal">19</span> décembre 2026
             </p>
             <p className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-lead">
               {venue ? (
@@ -218,7 +218,7 @@ export function HomeHero({ venue, showUpcoming = false }: HomeHeroProps) {
           </defs>
           <text className="fill-paper font-mono uppercase" style={{ fontSize: 8.5, letterSpacing: "0.18em" }}>
             <textPath href="#hero-badge-circle" textLength="296" lengthAdjust="spacing">
-              G-TECH SUMMIT 2026 · 18—19 décembre · {EVENT.city} ·
+              G-TECH SUMMIT 2026 · 19 décembre · {EVENT.city} ·
             </textPath>
           </text>
         </svg>

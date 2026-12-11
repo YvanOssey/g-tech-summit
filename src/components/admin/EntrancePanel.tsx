@@ -62,7 +62,7 @@ export function EntrancePanel({ ticket, holder, checkins, day, result, testRefus
 
       {ticket.status !== "CANCELLED" && onSite && !refusedTest && !today && (
         <div className="mt-4 flex flex-wrap gap-3">
-          {(day ? [day] : ([1, 2] as const)).map((d) => (
+          {(day ? [day] : ([1] as const)).map((d) => (
             <form key={d} action={checkIn} className="flex-1">
               <input type="hidden" name="ticket_id" value={ticket.id} />
               <input type="hidden" name="day" value={d} />

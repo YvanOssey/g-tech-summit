@@ -70,7 +70,7 @@ export function SiteFooter() {
         </p>
 
         <p className="type-meta mt-8 border-t border-rule pt-6 text-muted">
-          {EVENT.name} {EVENT.year} · 18—19.12.2026 · {EVENT.city}, {EVENT.country}
+          {EVENT.name} {EVENT.year} · 19.12.2026 · {EVENT.city}, {EVENT.country}
         </p>
       </div>
     </footer>

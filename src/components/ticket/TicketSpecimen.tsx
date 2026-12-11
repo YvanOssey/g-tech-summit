@@ -57,7 +57,7 @@ export function TicketSpecimen({ passes }: TicketSpecimenProps) {
           </div>
           <div>
             <dt className="type-meta text-grey">Dates</dt>
-            <dd className="mt-1 font-semibold">18—19.12.2026</dd>
+            <dd className="mt-1 font-semibold">19.12.2026</dd>
           </div>
           <div>
             <dt className="type-meta text-grey">Lieu</dt>

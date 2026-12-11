@@ -32,7 +32,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 34 }}>
           <div style={{ width: 22, height: 22, background: "#F28C18" }} />
-          <span>18 — 19 décembre 2026</span>
+          <span>Samedi 19 décembre 2026</span>
         </div>
       </div>
     ),

@@ -26,7 +26,7 @@ export function IntroCurtain() {
           <p className="type-meta flex justify-between text-mist">
             <span>{EVENT.edition}</span>
             <span>
-              18—19.12.{EVENT.year} · {EVENT.city}
+              19.12.{EVENT.year} · {EVENT.city}
             </span>
           </p>
 

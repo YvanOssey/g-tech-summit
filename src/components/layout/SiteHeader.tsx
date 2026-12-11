@@ -141,7 +141,7 @@ export function SiteHeader() {
                 </ul>
                 <div className="type-meta space-y-1 text-muted">
                   <p>
-                    18—19.12.2026 · {EVENT.city} · Organisé par {EVENT.organiser.name}
+                    19.12.2026 · {EVENT.city} · Organisé par {EVENT.organiser.name}
                   </p>
                   <p>
                     <a href={`mailto:${EVENT.contact.email}`} className="text-fg underline underline-offset-4">

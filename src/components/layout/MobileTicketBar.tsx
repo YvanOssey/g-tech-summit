@@ -36,7 +36,7 @@ export function MobileTicketBar({ priceLine }: { priceLine: string }) {
         >
           <Link href="/billetterie" className="shell flex h-16 items-center justify-between gap-4">
             <span>
-              <span className="type-meta block text-grey">18—19.12.2026</span>
+              <span className="type-meta block text-grey">19.12.2026</span>
               <span className="font-semibold">{priceLine}</span>
             </span>
             <span className="flex min-h-11 items-center gap-2 rounded-pill bg-signal px-5 font-semibold">

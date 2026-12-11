@@ -26,7 +26,7 @@ export default function MaintenancePage() {
 
         <div className="max-w-3xl">
           <p className="type-meta text-mist">
-            {EVENT.edition} · 18—19.12.{EVENT.year} · {EVENT.city}
+            {EVENT.edition} · 19.12.{EVENT.year} · {EVENT.city}
           </p>
           <h1 className="type-condensed mt-6 text-[clamp(3rem,11vw,9rem)] leading-[0.85]">
             {EVENT.name} <span className="text-signal">{EVENT.year}</span>

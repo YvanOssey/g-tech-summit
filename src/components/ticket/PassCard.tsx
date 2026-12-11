@@ -49,7 +49,7 @@ export function PassCard({ pass, index, children, selected, sold, trackSold, cla
           <span>
             Pass {String(index).padStart(2, "0")} · {MODE[pass.id]}
           </span>
-          <span>18—19.12.2026</span>
+          <span>19.12.2026</span>
         </div>
 
         <h3 className="type-headline text-heading">{pass.name}</h3>

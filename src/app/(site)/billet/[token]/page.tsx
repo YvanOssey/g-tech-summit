@@ -103,7 +103,7 @@ export default async function TicketPage({
               </div>
               <div>
                 <dt className="type-meta text-grey">Dates</dt>
-                <dd className="mt-1 font-semibold">18—19.12.{EVENT.year}</dd>
+                <dd className="mt-1 font-semibold">19.12.{EVENT.year}</dd>
               </div>
               <div>
                 <dt className="type-meta text-grey">Ville</dt>
